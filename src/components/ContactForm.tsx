@@ -58,8 +58,8 @@ export function ContactForm({ recipient }: { recipient: string }) {
 
       {/* Honeypot: hidden from people, tempting to bots. */}
       <div
-        aria-hidden
-        className="absolute -left-[9999px] h-0 w-0 overflow-hidden"
+      // aria-hidden
+      // className="absolute -left-[9999px] h-0 w-0 overflow-hidden"
       >
         <label>
           Website

@@ -28,6 +28,7 @@ export async function POST(request: Request) {
   const ip =
     request.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown";
   if (rateLimited(ip)) {
+    console.warn("[contact] rate limited", { ip });
     return Response.json(
       { error: "Too many messages. Please try again in a few minutes." },
       { status: 429 },
@@ -43,6 +44,15 @@ export async function POST(request: Request) {
 
   // Honeypot: real visitors never see or fill this field, bots do.
   if (typeof body.website === "string" && body.website !== "") {
+    //loggers for bot
+    console.warn("[contact] honeypot triggered", {
+      ip,
+      userAgent: request.headers.get("user-agent")?.slice(0, 150),
+      website: body.website.slice(0, 200),
+      name: String(body.name ?? "").slice(0, 100),
+      email: String(body.email ?? "").slice(0, 100),
+      message: String(body.message ?? "").slice(0, 300),
+    });
     return Response.json({ ok: true });
   }
 
