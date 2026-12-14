@@ -1,27 +1,32 @@
 import Link from "next/link";
 import { portfolio, type Project } from "@/data/portfolio";
 import { linkProps } from "@/lib/links";
+import { getProjectLinks, isPlaceholder } from "@/lib/projects";
 import { ProjectCard } from "./ProjectCard";
 import { SectionLabel } from "./SectionLabel";
 import { TechChip } from "./TechIcon";
 
 function FeaturedCard({ p }: { p: Project }) {
+  const projectLinks = getProjectLinks(p);
+  const clickable = !isPlaceholder(p);
+
   return (
     <article className="grid overflow-hidden rounded-xl border border-line bg-surface ">
       <div className="flex flex-col gap-3.5 p-6 md:p-10">
         <div>
-          <div className="flex flex-wrap items-baseline justify-between items-center gap-2 ">
-            {p.category === "website" && p.websiteUrl ? (
-              <a
-                href={p.websiteUrl}
-                {...linkProps(p.websiteUrl)}
-                className="text-2xl font-medium hover:underline"
-              >
-                {p.title} ↗
-              </a>
-            ) : (
-              <h2 className="text-2xl font-medium">{p.title}</h2>
-            )}
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="text-2xl font-medium">
+              {clickable ? (
+                <Link
+                  href={`/projects/${p.slug}`}
+                  className="!text-fg transition-colors hover:!text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  {p.title}
+                </Link>
+              ) : (
+                p.title
+              )}
+            </h2>
 
             <span className="font-mono text-xs text-accent">
               ★ featured · {p.type}
@@ -44,13 +49,19 @@ function FeaturedCard({ p }: { p: Project }) {
             <TechChip key={`${s}-${i}`} name={s} />
           ))}
         </div>
-        <div className="flex flex-wrap gap-5 pt-1 font-mono text-sm">
-          {p.links.map((l) => (
-            <a key={l.label} href={l.href} {...linkProps(l.href)}>
-              {l.label}
-            </a>
-          ))}
-        </div>
+        {projectLinks.length > 0 && (
+          <div className="flex flex-wrap gap-5 pt-1 font-mono text-sm">
+            {projectLinks.map((l) => (
+              <a
+                key={`${l.label}-${l.href}`}
+                href={l.href}
+                {...linkProps(l.href)}
+              >
+                {l.label}
+              </a>
+            ))}
+          </div>
+        )}
       </div>
     </article>
   );
