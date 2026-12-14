@@ -25,6 +25,12 @@ export const categories: {
   },
 ];
 
+export type ProjectScreenshot = {
+  src: string;
+  alt: string;
+  caption?: string;
+};
+
 export type Project = {
   slug: string;
   title: string;
@@ -33,8 +39,12 @@ export type Project = {
   type: string;
   year?: string;
   status?: "featured" | "in-progress";
+  role?: string;
   summary: string;
+  problem?: string;
+  solution?: string;
   highlights?: string[];
+  screenshots?: ProjectScreenshot[];
   stack: string[];
   links: { label: string; href: string }[];
 };
@@ -74,7 +84,7 @@ export const portfolio = {
   stats: [{ value: "∞", label: "cups of kape" }],
   projects: [
     {
-      slug: "featured-project",
+      slug: "better-plaridel",
       category: "website",
       title: "Better Plaridel",
       websiteUrl:
@@ -98,7 +108,7 @@ export const portfolio = {
       ],
     },
     {
-      slug: "badminton-app",
+      slug: "shuttleon",
       category: "mobile-app",
       title: "Shuttleon",
       type: "badminton scroing app",
